@@ -6,36 +6,24 @@ from ..config import load_config, resolve_path
 
 
 def _find_largest_monotonic_range(df: pd.DataFrame, kp_col: str) -> tuple[int, int]:
-    max_length = 0
-    best_range = (0, 0)
-    i = 0
-    while i < len(df) - 1:
-        start = i
-        end = i
-        if df[kp_col].iloc[i] < df[kp_col].iloc[i + 1]:
-            direction = "increasing"
-        elif df[kp_col].iloc[i] > df[kp_col].iloc[i + 1]:
-            direction = "decreasing"
-        else:
-            i += 1
-            continue
-
-        if direction:
-            for j in range(i + 1, len(df) - 1):
-                if (direction == "increasing" and df[kp_col].iloc[j] < df[kp_col].iloc[j + 1]) or (
-                    direction == "decreasing" and df[kp_col].iloc[j] > df[kp_col].iloc[j + 1]
-                ):
-                    end = j + 1
-                else:
-                    break
-
-        if end - start > max_length:
-            max_length = end - start
-            best_range = (start, end)
-
-        i = end + 1
-
-    return best_range
+    # Return a half-open interval suitable for iloc, retaining the turning
+    # point as a possible start for the next monotonic run.
+    values = df[kp_col].to_numpy()
+    if not len(values):
+        return 0, 0
+    start = 0
+    best = (0, 1)
+    previous = 0
+    for i in range(1, len(values)):
+        direction = int(values[i] > values[i - 1]) - int(values[i] < values[i - 1])
+        if direction == 0:
+            start = i
+        elif direction != previous:
+            start = i - 1
+        if i + 1 - start > best[1] - best[0]:
+            best = start, i + 1
+        previous = direction
+    return best
 
 
 def clean_cable(file_path: Path, kp_col: str, prefix_to_strip: str) -> pd.DataFrame:

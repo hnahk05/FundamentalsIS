@@ -61,31 +61,31 @@ class Pipeline:
         for agg_dict in self.X_agg:
             varname = f"{agg_dict['varname']}_{agg_dict['aggregation']}" if agg_dict.get('aggregation') else agg_dict['varname']
 
-            if agg_dict.get("standardize"):
-                series_temp = (
-                    self.current_cable_raw[agg_dict["varname"]]
-                    - self.current_cable_raw[agg_dict["varname"]].mean()
-                ) / self.current_cable_raw[agg_dict["varname"]].std()
-            elif agg_dict.get("aggregation") == "":
-                series_temp = self.current_cable_raw[agg_dict["varname"]]
-            elif agg_dict["aggregation"] == "diff":
-                series_temp = self.current_cable_raw[agg_dict["varname"]].diff()
-            else:
-                series_temp = self.current_cable_raw[agg_dict["varname"]].shift(
-                    agg_dict["window"][0]
-                )
-                if agg_dict["aggregation"] == "mean":
-                    series_temp = series_temp.rolling(window=agg_dict["window"][1]).mean()
-                elif agg_dict["aggregation"] == "var":
-                    series_temp = series_temp.rolling(window=agg_dict["window"][1]).var()
-                elif agg_dict["aggregation"] == "avgdiff":
+            series_temp = self.current_cable_raw[agg_dict["varname"]]
+            aggregation = agg_dict.get("aggregation")
+            if aggregation == "diff":
+                series_temp = series_temp.diff()
+            elif aggregation:
+                start, length = agg_dict["window"]
+                # Use length samples immediately following the left endpoint.
+                end = start + length
+                if end > 0 or length < 1:
+                    raise ValueError("Feature window must end at or before forecast time")
+                if aggregation == "avgdiff":
                     series_temp = series_temp.diff()
-                    series_temp = series_temp.rolling(window=agg_dict["window"][1]).mean()
+                window = series_temp.shift(-end).rolling(length)
+                if aggregation in ("mean", "avgdiff"):
+                    series_temp = window.mean()
+                elif aggregation == "var":
+                    series_temp = window.var()
+                else:
+                    raise ValueError(f"Unknown feature aggregation: {aggregation}")
 
-            series_temp.rename(varname, inplace=True)
-            df_agg = df_agg.merge(
-                right=series_temp, how="outer", left_index=True, right_index=True
-            )
+            if agg_dict.get("standardize"):
+                raise ValueError("Standardisation requires statistics fitted on past cables")
+
+            # Keep acquisition order, including when KP decreases.
+            df_agg[varname] = series_temp
 
         series_temp = self.current_cable_raw[self.y_agg["varname"]]
         if self.y_agg.get("standardize"):
@@ -102,12 +102,7 @@ class Pipeline:
             elif self.y_agg["aggregation"] == "max":
                 series_temp = series_temp.rolling(window=self.y_agg["window"][1]).max()
 
-        df_agg = df_agg.merge(
-            right=series_temp.rename(self.y_agg["varname"]),
-            how="outer",
-            left_index=True,
-            right_index=True,
-        )
+        df_agg[self.y_agg["varname"]] = series_temp
         self.current_cable_aggregated = df_agg.dropna()
 
     def train_linear_model(self, logistic: bool = True, on_full_dataset: bool = True) -> None:
@@ -369,8 +364,8 @@ def create_pipeline_from_config(config_path: str | Path | None = None) -> Pipeli
     base = Path(config_path).resolve().parent if config_path else Path.cwd()
     data_dir = resolve_path(base, cfg["paths"]["data_constructed"])
 
-    intervals_csv = data_dir.parent / cfg["paths"]["data"] / "southfork_intervals_inc.csv"
-    cables = pd.read_csv(intervals_csv)
+    intervals_csv = resolve_path(base, cfg["paths"]["data"]) / cfg["importer"]["intervals_csv"]
+    cables = pd.read_csv(intervals_csv).rename(columns={"Cable": "Cycle", "Start (UTC)": "Start UTC"})
     cables["Start UTC"] = pd.to_datetime(cables["Start UTC"])
     cables = cables.sort_values(by="Start UTC").reset_index()
 

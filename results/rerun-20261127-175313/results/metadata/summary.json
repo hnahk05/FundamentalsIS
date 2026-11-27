@@ -1,0 +1,14 @@
+{
+  "sha256": "0c6087cd957cce2ce31c3e321b4545075220c3461d0e3e70d89cc209ff797982",
+  "kaskasi": {
+    "cables": 42,
+    "mean_hours": 3.286904761904762,
+    "duration_disagreements": 0
+  },
+  "southfork": {
+    "cables": 11,
+    "mean_hours": 10.056060606060607,
+    "duration_disagreements": 8
+  },
+  "elapsed_seconds": 0.2873372999893036
+}

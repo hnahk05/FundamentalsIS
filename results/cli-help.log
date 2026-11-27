@@ -1,0 +1,15 @@
+usage: run_pipeline.py [-h] [--config CONFIG] [--cable-count CABLE_COUNT]
+                       [--logistic] [--skip-clean] [--skip-construct]
+                       [--skip-aggregate]
+
+Run the Trencher ML pipeline
+
+options:
+  -h, --help            show this help message and exit
+  --config CONFIG       Path to config.yaml
+  --cable-count CABLE_COUNT
+                        Number of cables to process
+  --logistic            Use logistic regression
+  --skip-clean          Skip data cleaning step
+  --skip-construct      Skip data construction step
+  --skip-aggregate      Skip data aggregation step
