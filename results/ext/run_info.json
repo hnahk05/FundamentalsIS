@@ -1,0 +1,28 @@
+{
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "horizons": [
+    60,
+    120,
+    180
+  ],
+  "campaigns": [
+    "kaskasi",
+    "southfork"
+  ],
+  "wall_seconds": 3150.5601876,
+  "train_stride": 5,
+  "trim": 200,
+  "models": [
+    "A0 knowledge-free raw (baseline)",
+    "A1 paper: knowledge-informed (reproduction)",
+    "A2 +E2c multi-scale DoL/load encodings",
+    "A3 +E2a/E3 look-ahead soil (ILR, distance domain)",
+    "A4 +E2b speed-adaptive fwd-tool precursor",
+    "A5 +E5 recency weighting (drift)",
+    "A6 +E6 GAM-lite splines"
+  ]
+}
