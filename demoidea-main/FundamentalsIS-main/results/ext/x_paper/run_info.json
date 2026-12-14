@@ -1,0 +1,193 @@
+{
+  "python": "3.12.14",
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.0",
+    "matplotlib": "3.10.8",
+    "joblib": "1.5.3"
+  },
+  "edge": 1200,
+  "seed": [
+    10,
+    11,
+    12
+  ],
+  "horizons": [
+    15,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    240,
+    300
+  ],
+  "rules": {
+    "L0": [
+      [
+        600,
+        1200
+      ],
+      2.5,
+      3.0,
+      true
+    ],
+    "L1": [
+      [
+        600,
+        1200
+      ],
+      2.0,
+      2.5,
+      true
+    ],
+    "L2": [
+      [
+        600,
+        1200
+      ],
+      3.0,
+      3.5,
+      true
+    ],
+    "L3": [
+      [
+        300,
+        600
+      ],
+      2.5,
+      3.0,
+      true
+    ],
+    "L4": [
+      [
+        900,
+        1800
+      ],
+      2.5,
+      3.0,
+      true
+    ],
+    "L5": [
+      [
+        600,
+        1200
+      ],
+      2.5,
+      3.0,
+      false
+    ]
+  },
+  "specs": {
+    "A0": {
+      "name": "A0 knowledge-free raw (baseline)",
+      "kind": "raw",
+      "blocks": [],
+      "interactions": true,
+      "standardize": true,
+      "spline": false,
+      "half_life": null,
+      "C": 1.0,
+      "keep_paper": true
+    },
+    "A1": {
+      "name": "A1 paper: knowledge-informed (reproduction)",
+      "kind": "paper",
+      "blocks": [],
+      "interactions": true,
+      "standardize": false,
+      "spline": false,
+      "half_life": null,
+      "C": 1.0,
+      "keep_paper": true
+    },
+    "A4": {
+      "name": "A4 +E2b speed-adaptive fwd-tool precursor",
+      "kind": "ext",
+      "blocks": [
+        "lookahead",
+        "multiscale",
+        "precursor"
+      ],
+      "interactions": false,
+      "standardize": true,
+      "spline": false,
+      "half_life": null,
+      "C": 0.1,
+      "keep_paper": true
+    },
+    "B5": {
+      "name": "A4 +E2b speed-adaptive fwd-tool precursor",
+      "kind": "ext",
+      "blocks": [
+        "multiscale",
+        "precursor"
+      ],
+      "interactions": false,
+      "standardize": true,
+      "spline": false,
+      "half_life": null,
+      "C": 0.1,
+      "keep_paper": true
+    }
+  },
+  "train_stride": 5,
+  "recall_calibration": 0.8,
+  "debounce": [
+    6,
+    10
+  ],
+  "event_merge": 30,
+  "alarm_merge": 10,
+  "main_test": [
+    6,
+    7,
+    8
+  ],
+  "transfer_test_southfork": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "folds": {
+    "X1_X2": 1368,
+    "X5": 648,
+    "X7": 1296
+  },
+  "convergence_warnings": 0,
+  "source_sha256": {
+    "evaluation.py": "1cd5aafca00e91e52f9732631bafdd772a7d63b35ba7616f0d40c1b05657a765",
+    "features.py": "65288d672f0c8ad1f01dae2959d8e007feb580512e40c64feaa55ca54ae94973",
+    "make_figures.py": "d633d854f849283e4460e6f51a6e4b6a863dac1fbbc5e367ea76a4d26cf9a3c2",
+    "rq2_verdicts.py": "070e4a3827bb002c1c3acb02e7a54f7e35caf4402516842fbb167e7b08252df5",
+    "run_all.py": "523fd1cf7708366de4521a594f5104fd98694f3ebe592eb3d8b8e5837d312fd4",
+    "runtime.py": "c1978c8f47eb64901e47dea03ab5a210ae083b47b483b72c76b738b463c695cc",
+    "simtwin.py": "8dcc3f25b86e6e67ebcbb67187ef07ec657b2a0c00589a44d4e1b1a83f61948d",
+    "test_extensions.py": "b5b201ea3079b4aac3d0d8d6fc7a54e5e3c888728edec7ee82586891e35a9487",
+    "x_alarm.py": "1dc7796b9e19c01ea9322aa4af91b8dabadf10bb245a8cf19a4afbe6fd5fe91d",
+    "x_checks.py": "0a7663910f74998b9078c71ce9aad6fa866ac4f4421d0a40fabaf1f018af91b6",
+    "x_control.py": "b09104bb75686b69b127a95fc2cab34bf1a50da281f58c45b3df67d1682d4f1d",
+    "x_export.py": "2f1f8d5c2813b099ec95642827a5add7236ecfca875bff864964d4c780580f32",
+    "x_full.py": "842c638fd4313a0972077acdc836c622f0c0ed18b296f451f3a27951c89e4428",
+    "x_metadata.py": "d223627b0a2c156a84edbbcdbb057420f4c1761509ab9db76a3c483ba1f36dd6",
+    "x_paper.py": "12a938af07f7911ec542aed8e20e0c652be1361c7789f572bc8d2319e523d59d",
+    "x_replay.py": "ef0164dad4df65b21d3c65ba6957d71f9a2e442d2a25a9a40f5a086faad1c6f1",
+    "x_signs.py": "ac7f32df78f72b61f954aaba07f44b665241911efbeba03c3544034a85b0449c",
+    "x_soil.py": "ea8a666ab08be6148908b7a0b4ef352ef1dc544315d68e0affd730d713fc45e0",
+    "x_stress.py": "dc3ad7f690a96f56d0b8c59f8a638a4ba71c5b2618cba05a84d38e1208aa2082",
+    "x_summary.py": "af7dbf8aff46209c4bbbce94f7a3e45158ee7d9492f537a42b8ef55c7c018dcc",
+    "x_tables.py": "96e35693d57f2ee7b608f5c67396224a28ae237194801976be4a2839786ba7e7",
+    "x_transfer.py": "7733f3ec313007ed43673f0cccfdd6245c71bd45ba82457b7d248ffc1fa7213c",
+    "x_verify.py": "bc740aad6326570b38a58a14f760f665e2ab1345e16884847e48dbd18c9a7b2f",
+    "x_visuals.py": "5770e344aea419382b19bbef27cb52dfe96a1821884f1d1df8c98a1b01643e28"
+  }
+}

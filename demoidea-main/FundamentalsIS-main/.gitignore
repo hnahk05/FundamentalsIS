@@ -1,0 +1,3 @@
+.venv
+data_synth/
+experiments/__pycache__/
