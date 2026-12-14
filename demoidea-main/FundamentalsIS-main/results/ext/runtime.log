@@ -1,0 +1,56 @@
+{
+ "T1_streaming_features": {
+  "naive_O(w)": {
+   "us_per_sample": 28.740150000036614,
+   "max_abs_err_vs_pandas": 3.6616348841889135e-11,
+   "state_bytes_float32": 1616,
+   "python_heap_peak_bytes": 27000
+  },
+  "streaming_O(1)": {
+   "us_per_sample": 8.832963333406951,
+   "max_abs_err_vs_pandas": 3.936575718177515e-11,
+   "state_bytes_float32": 932,
+   "python_heap_peak_bytes": 18672
+  },
+  "pandas_offline_batch": {
+   "us_per_sample": 0.6131899999066566
+  }
+ }
+}
+{
+ "naive_seconds": 252.96354840000276,
+ "naive_auc": 0.5550905983795349,
+ "cached_thinned_seconds": 41.129081499995664,
+ "cached_thinned_auc": 0.5537147017318123,
+ "speedup": 6.150478911133219
+}
+{
+ "T3_quantisation_final_model": {
+  "float32": {
+   "auc": 0.7560362714586524,
+   "coef_bytes": 142
+  },
+  "float16": {
+   "auc": 0.7560239831796922,
+   "coef_bytes": 96
+  },
+  "int8": {
+   "auc": 0.7559433811398404,
+   "coef_bytes": 73
+  }
+ },
+ "T3_quantisation_paper_model": {
+  "float32": {
+   "auc": 0.5782179069237388,
+   "coef_bytes": 28
+  },
+  "float16": {
+   "auc": 0.5782174615098168,
+   "coef_bytes": 20
+  },
+  "int8": {
+   "auc": 0.5744617874982343,
+   "coef_bytes": 16
+  }
+ }
+}

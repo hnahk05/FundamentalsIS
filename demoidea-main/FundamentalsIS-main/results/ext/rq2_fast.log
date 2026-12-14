@@ -1,0 +1,42 @@
+seed 0
+                      hypothesis truth  paper_confirmed  paper_share  paper_final  meta_verdict   meta_mu       meta_q  meta_I2  meta_share_pos
+                    H2 DoL diff  True             True     1.000000  -184.685446     Confirmed -0.381141 1.888745e-26 0.347662        0.095238
+           H4 load var(-100,30)  True            False     0.414634     0.006351 Not supported -0.042997 7.145005e-01 0.000000        0.357143
+  H3 speed direct avgdiff(-3,3) False            False     0.595238     0.005672  Inconsistent  0.011283 7.145005e-01 0.500227        0.595238
+H3 speed lagged avgdiff(-60,24) False            False     0.595238     0.061767 Not supported  0.044463 5.910335e-01 0.234624        0.595238
+       placebo LP pump pressure False            False     0.425000     0.005504 Not supported -0.049542 5.910335e-01 0.000000        0.571429
+             placebo noise fast False            False     0.500000    -0.020196 Not supported -0.016112 7.760957e-01 0.083778        0.500000
+             placebo noise slow False            False     0.536585     0.023888 Not supported  0.007183 8.785844e-01 0.000000        0.547619
+                    H5 soil L00  None            False     0.500000    -1.710612 Not supported  0.041886 5.910335e-01 0.000000        0.547619
+                    H5 soil L01  None            False     0.333333    -2.049341 Not supported -0.055916 4.206603e-01 0.000000        0.404762
+                    H5 soil L02  None            False     0.580645    -1.380305 Not supported  0.042132 5.910335e-01 0.000000        0.595238
+                    H5 soil L03  None            False     0.285714    -1.650565 Not supported  0.024749 7.145005e-01 0.000000        0.404762
+                    H5 soil L04  None            False     0.400000    -1.723094 Not supported  0.072066 1.156699e-01 0.000000        0.690476
+seed 1
+                      hypothesis truth  paper_confirmed  paper_share  paper_final  meta_verdict   meta_mu       meta_q  meta_I2  meta_share_pos
+                    H2 DoL diff  True             True     1.000000  -206.917672     Confirmed -0.436427 1.342029e-41 0.273847        0.047619
+           H4 load var(-100,30)  True            False     0.536585     0.006398 Not supported  0.063638 1.910796e-01 0.000000        0.523810
+  H3 speed direct avgdiff(-3,3) False            False     0.523810    -0.005009 Not supported -0.006116 7.736856e-01 0.000000        0.523810
+H3 speed lagged avgdiff(-60,24) False            False     0.523810     0.019648 Not supported -0.025801 7.465383e-01 0.268404        0.500000
+       placebo LP pump pressure False            False     0.452381     0.020306 Not supported  0.031142 7.465383e-01 0.000000        0.476190
+             placebo noise fast False            False     0.595238     0.004488 Not supported -0.011110 8.822897e-01 0.168533        0.595238
+             placebo noise slow False            False     0.452381    -0.030186 Not supported -0.033357 7.465383e-01 0.000000        0.404762
+                    H5 soil L00  None            False     0.344828    -3.616813 Not supported  0.017861 7.920421e-01 0.000000        0.571429
+                    H5 soil L01  None            False     0.242424    -3.803502 Not supported -0.047988 4.692468e-01 0.000000        0.476190
+                    H5 soil L02  None            False     0.428571    -3.264857 Not supported  0.002551 9.510293e-01 0.000000        0.619048
+                    H5 soil L03  None            False     0.500000    -3.112794 Not supported  0.080423 2.961017e-01 0.000000        0.547619
+                    H5 soil L04  None            False     0.275862    -3.520525 Not supported  0.036124 5.538738e-01 0.000000        0.547619
+seed 2
+                      hypothesis truth  paper_confirmed  paper_share  paper_final  meta_verdict   meta_mu       meta_q  meta_I2  meta_share_pos
+                    H2 DoL diff  True             True     1.000000  -193.956268     Confirmed -0.410985 4.853688e-29 0.397712        0.095238
+           H4 load var(-100,30)  True            False     0.476190     0.006817 Not supported  0.115576 2.110247e-05 0.000000        0.452381
+  H3 speed direct avgdiff(-3,3) False             True     0.756098     0.006931 Not supported  0.015778 4.024778e-01 0.165632        0.642857
+H3 speed lagged avgdiff(-60,24) False            False     0.536585     0.032963 Not supported  0.048379 2.800936e-01 0.124884        0.547619
+       placebo LP pump pressure False            False     0.414634     0.029185 Not supported  0.015249 8.967748e-01 0.000000        0.523810
+             placebo noise fast False            False     0.512195     0.031841 Not supported -0.007403 9.255553e-01 0.000000        0.523810
+             placebo noise slow False            False     0.609756     0.022359 Not supported  0.023033 8.372326e-01 0.000000        0.547619
+                    H5 soil L00  None            False     0.173913    -3.094928 Not supported -0.051297 3.562928e-01 0.000000        0.333333
+                    H5 soil L01  None            False     0.218750    -3.155114     Confirmed -0.122414 1.537966e-03 0.000000        0.333333
+                    H5 soil L02  None            False     0.545455    -2.339839 Not supported  0.076922 1.167400e-01 0.000000        0.642857
+                    H5 soil L03  None            False     0.535714    -2.596430 Not supported  0.003592 9.361510e-01 0.000000        0.547619
+                    H5 soil L04  None            False     0.608696    -2.597988     Confirmed  0.084542 1.713156e-02 0.000000        0.785714

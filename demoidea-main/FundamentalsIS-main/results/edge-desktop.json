@@ -1,0 +1,8 @@
+{
+  "fixture_rows": 64,
+  "terms": 10,
+  "max_abs_error": 2.220446049250313e-16,
+  "desktop_median_us": 5.895189999137074,
+  "temporary_traced_peak_bytes": 208,
+  "float64_parameter_bytes": 88
+}
